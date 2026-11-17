@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/includes/forms.php';
 
 if (
     !isset($_SESSION['user_id']) ||
@@ -15,6 +15,7 @@ $message = '';
 $success = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verifyForm();
     $name = trim($_POST['name'] ?? '');
     $studentId = trim($_POST['student_id'] ?? '');
     $password = $_POST['password'] ?? '';
@@ -74,6 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form method="POST" action="create_student.php">
+            <?= csrfField() ?>
             <label for="name">Student Name</label>
             <input id="name" name="name" type="text" required>
 

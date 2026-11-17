@@ -1,0 +1,265 @@
+:root {
+  color-scheme: light;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: #192c40;
+  background: #f4f6f9;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+form {
+  margin: 0;
+}
+body {
+  line-height: 1.5;
+}
+button,
+input {
+  font: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+a {
+  color: #164d87;
+}
+:focus-visible {
+  outline: 3px solid #3986cc;
+  outline-offset: 3px;
+}
+.wrap {
+  width: min(100% - 32px, 960px);
+  margin-inline: auto;
+}
+header {
+  background: #182e47;
+  color: white;
+}
+header .wrap,
+.section-heading,
+.actions,
+.search-controls,
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header .wrap,
+.section-heading {
+  justify-content: space-between;
+}
+header .wrap {
+  padding-block: 18px;
+}
+.brand {
+  font-size: 17px;
+  font-weight: 650;
+}
+header button {
+  background: transparent;
+  color: white;
+  border: 1px solid #738398;
+}
+main {
+  padding-block: clamp(24px, 5vw, 48px);
+}
+h1 {
+  font-size: clamp(27px, 4vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.welcome,
+.count,
+.student-id {
+  color: #506478;
+}
+.welcome {
+  margin: 6px 0 24px;
+  overflow-wrap: anywhere;
+}
+section {
+  background: white;
+  border: 1px solid #d8e0e8;
+  border-radius: 12px;
+}
+.section-heading,
+.search,
+.status,
+.pagination {
+  padding: 16px clamp(14px, 3vw, 26px);
+}
+.section-heading {
+  flex-wrap: wrap;
+  border-bottom: 1px solid #e2e7ed;
+}
+h2 {
+  font-size: 21px;
+}
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  min-height: 40px;
+}
+.primary {
+  background: #215b96;
+  color: white;
+}
+.primary:hover {
+  background: #164778;
+}
+.search label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.search-controls {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.search input {
+  flex: 1 1 210px;
+  min-width: 0;
+  border: 1px solid #9baab8;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+.search button {
+  background: #edf2f7;
+  border: 1px solid #bccad7;
+  color: #203b55;
+}
+.count,
+.student-id,
+.empty {
+  font-size: 14px;
+}
+.count {
+  padding: 0 clamp(14px, 3vw, 26px) 12px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+th,
+td {
+  text-align: left;
+  padding: 12px clamp(10px, 2.5vw, 26px);
+  overflow-wrap: anywhere;
+}
+thead {
+  background: #eff3f7;
+  color: #43576c;
+  font-size: 13px;
+}
+tbody tr + tr {
+  border-top: 1px solid #e2e7ed;
+}
+.student-id {
+  display: block;
+}
+.actions {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.actions a,
+.actions button {
+  padding: 6px 0;
+  min-height: 32px;
+  font-size: 14px;
+}
+.actions button {
+  border: 0;
+  background: transparent;
+  color: #963c37;
+  font-weight: normal;
+  text-decoration: underline;
+}
+.pagination {
+  border-top: 1px solid #e2e7ed;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.status {
+  border-top: 1px solid #e2e7ed;
+}
+.error {
+  color: #92302b;
+}
+@media (max-width: 600px) {
+  .section-heading {
+    gap: 8px;
+  }
+  th:first-child {
+    width: 40%;
+  }
+  th:nth-child(2) {
+    width: 32%;
+  }
+  td {
+    font-size: 14px;
+  }
+  .actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+main > section + section {
+  margin-top: 20px;
+}
+.exam-form {
+  display: grid;
+  gap: 8px;
+  max-width: 640px;
+  padding: 24px;
+}
+
+.exam-form label {
+  font-weight: 600;
+}
+
+.exam-form input,
+.exam-form select,
+.exam-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border: 1px solid #9baab8;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.exam-form textarea {
+  resize: vertical;
+}
+.exam-form input[type="number"] {
+  max-width: 10rem;
+}
+.exam-form button {
+  justify-self: start;
+  border: 0;
+}
+
+.exam-notice {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-left: 3px solid #277451;
+  background: #eaf5ee;
+  overflow-wrap: anywhere;
+}

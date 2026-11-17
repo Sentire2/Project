@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/includes/forms.php';
 
 if (!isset($_SESSION['user_id'])) {
     header('Location: index.php');
@@ -16,7 +16,7 @@ require_once __DIR__ . '/includes/db.php';
 $message = '';
 
 $stmt = $pdo->prepare(
-    "SELECT must_change_password
+    "SELECT must_change_password, password_hash
      FROM users
      WHERE id = ? AND role = 'student'"
 );
@@ -36,11 +36,14 @@ if (!(bool) $user['must_change_password']) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verifyForm();
     $password = $_POST['password'] ?? '';
     $confirmPassword = $_POST['confirm_password'] ?? '';
 
     if (strlen($password) < 12) {
         $message = 'Password must be at least 12 characters.';
+    } elseif (password_verify($password, $user['password_hash'])) {
+        $message = 'Choose a password different from your initial password.';
     } elseif ($password !== $confirmPassword) {
         $message = 'Passwords do not match.';
     } else {
@@ -49,11 +52,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $update = $pdo->prepare(
             "UPDATE users
              SET password_hash = ?, must_change_password = FALSE
-             WHERE id = ? AND role = 'student'"
+             WHERE id = ? AND role = 'student' AND must_change_password = TRUE"
         );
 
         $update->execute([$hash, $_SESSION['user_id']]);
 
+        if ($update->rowCount() !== 1) {
+            $_SESSION = [];
+            session_destroy();
+            header('Location: index.php');
+            exit;
+        }
+        unset($_SESSION['initial_login']);
+        session_regenerate_id(true);
         header('Location: student_dashboard.php');
         exit;
     }
@@ -83,6 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form method="POST" action="change_password.php">
+            <?= csrfField() ?>
             <label for="password">New Password</label>
             <input id="password" name="password" type="password" minlength="12" required autocomplete="new-password">
 

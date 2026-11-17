@@ -1,6 +1,5 @@
-
 <?php
-session_start();
+require_once __DIR__ . '/includes/forms.php';
 
 // Only teachers can access this page.
 if (
@@ -13,16 +12,12 @@ if (
 
 require_once __DIR__ . '/includes/db.php';
 
-// Verify CSRF token.
-$submittedToken = $_POST['csrf_token'] ?? '';
-
-if (
-    !is_string($submittedToken) ||
-    !isset($_SESSION['csrf_token']) ||
-    !hash_equals($_SESSION['csrf_token'], $submittedToken)
-) {
-    die('Invalid request. Please try again.');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Allow: POST');
+    http_response_code(405);
+    exit;
 }
+verifyForm();
 
 // Get student database ID.
 $studentId = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);

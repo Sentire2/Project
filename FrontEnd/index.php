@@ -1,3 +1,6 @@
+<?php
+require_once __DIR__ . '/includes/forms.php';
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -39,11 +42,12 @@
                 <p>Sign in to continue to your account.</p>
             </div>
 
-            <div class="form-error" id="formError" role="alert">
+            <div class="form-error<?= ($_GET['error'] ?? '') === '1' ? ' show' : '' ?>" id="formError" role="alert">
                 Invalid username or password.
             </div>
 
             <form action="login.php" method="POST" id="loginForm">
+            <?= csrfField() ?>
 
                 <div class="form-group">
                     <label for="username">Email or Student ID</label>
@@ -96,14 +100,6 @@
                     </div>
                 </div>
 
-                <div class="form-options">
-                    <label class="remember">
-                        <input type="checkbox" name="remember" value="1">
-                        Remember me
-                    </label>
-
-                    <a href="forgot-password.php" class="forgot-link">Forgot password?</a>
-                </div>
 
                 <button type="submit" class="btn-primary" id="submitBtn">Sign in</button>
 
@@ -135,10 +131,6 @@
             btn.textContent = 'Signing in...';
         });
 
-        // Show error if login.php redirects back with ?error=1
-        if (new URLSearchParams(window.location.search).get('error')) {
-            document.getElementById('formError').classList.add('show');
-        }
     </script>
 
 </body>

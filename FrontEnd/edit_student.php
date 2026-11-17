@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . '/includes/forms.php';
 
 if (
     !isset($_SESSION['user_id']) ||
@@ -21,77 +21,27 @@ if (!$studentId || $studentId < 1) {
 $error = '';
 $success = '';
 
-// Generate a CSRF token if one doesn't exist.
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-}
-
-// Process the submitted form.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    // Verify CSRF token.
-    $submittedToken = $_POST['csrf_token'] ?? '';
-
-    if (
-        !is_string($submittedToken) ||
-        !hash_equals($_SESSION['csrf_token'], $submittedToken)
-    ) {
-        $error = 'Invalid request. Please try again.';
+    verifyForm();
+    $newName = trim($_POST['name'] ?? '');
+    $newStudentId = trim($_POST['student_id'] ?? '');
+    if ($newName === '' || $newStudentId === '') {
+        $error = 'Please fill in all fields.';
     } else {
-
-        $newStudentId = trim($_POST['student_id'] ?? '');
-        $newName = trim($_POST['name'] ?? '');
-
-        // Continue with your existing validation and UPDATE logic here.
-
-    // Check empty fields.
-        if ($newStudentId === '' || $newName === '') {
-            $error = 'Please fill in all fields.';
-        } else {
-
-            try {
-                // Check whether another student already uses this ID.
-                $stmt = $pdo->prepare(
-                    "SELECT id FROM users
-                     WHERE student_id = ?
-                     AND id != ?
-                     AND role = 'student'"
-                );
-
-                $stmt->execute([$newStudentId, $studentId]);
-
-                if ($stmt->fetch()) {
-                    $error = 'This student ID is already in use.';
-                } else {
-
-                    // Update student information.
-                    $stmt = $pdo->prepare(
-                        "UPDATE users
-                         SET student_id = ?, name = ?
-                         WHERE id = ? AND role = 'student'"
-                    );
-
-                    $stmt->execute([
-                        $newStudentId,
-                        $newName,
-                        $studentId
-                    ]);
-
-                    $success = 'Student information updated successfully.';
-
-                    // Update the displayed information.
-                    $student['student_id'] = $newStudentId;
-                    $student['name'] = $newName;
-                }
-
-            } catch (PDOException $e) {
-                error_log($e->getMessage());
-                $error = 'Could not update student information.';
-            }
+        try {
+            $stmt = $pdo->prepare(
+                "UPDATE users SET student_id = ?, name = ? WHERE id = ? AND role = 'student'"
+            );
+            $stmt->execute([$newStudentId, $newName, $studentId]);
+            $success = 'Student information updated successfully.';
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            $error = ($e->errorInfo[1] ?? null) === 1062
+                ? 'This student ID is already in use.'
+                : 'Could not update student information.';
         }
     }
 }
-
 
 try {
     $stmt = $pdo->prepare(
@@ -122,6 +72,7 @@ try {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Student</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>

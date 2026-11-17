@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/forms.php';
 require_once __DIR__ . '/includes/db.php';
 
 $message = '';
@@ -7,6 +8,7 @@ $teacherExists = (bool) $pdo
     ->fetchColumn();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$teacherExists) {
+    verifyForm();
     $name = trim($_POST['name'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
@@ -56,6 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$teacherExists) {
 
     <?php if (!$teacherExists): ?>
         <form method = "POST">
+            <?= csrfField() ?>
             <label for = "name">Teacher name</label>
             <input id = "name" name = "name" required>
 
