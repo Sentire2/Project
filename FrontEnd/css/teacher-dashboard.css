@@ -263,3 +263,51 @@ main > section + section {
   background: #eaf5ee;
   overflow-wrap: anywhere;
 }
+
+.exam-details,
+.question-review {
+    padding: 20px 26px;
+    overflow-wrap: anywhere;
+}
+
+.exam-details h2,
+.question-review h3 {
+    margin: 0 0 12px;
+}
+
+.question-review + .question-review {
+    border-top: 1px solid #e2e7ed;
+}
+
+.question-points {
+    font-size: 14px;
+    font-weight: 400;
+    color: #506478;
+}
+
+.preserve-lines {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.answer-options {
+    margin: 16px 0 0;
+    padding-left: 28px;
+}
+
+.answer-options li {
+    padding: 8px;
+}
+
+.correct-answer {
+    background: #eaf5ee;
+    color: #205b40;
+    border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+    .exam-details,
+    .question-review {
+        padding: 16px;
+    }
+}

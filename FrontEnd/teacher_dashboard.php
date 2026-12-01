@@ -204,13 +204,17 @@ function pageUrl(int $page, string $search): string
                         </td>
                         <td><?= (int) $exam['question_count'] ?></td>
                         <td>
-                            <?php if ($exam['status'] === 'draft'): ?>
-                            <a href="add_question.php?exam_id=<?= (int) $exam['id'] ?>">
-                                Add question
-                            </a>
-                            <?php else: ?>
-                            —
-                            <?php endif; ?>
+                            <div class="actions">
+                                <a href="view_exam.php?exam_id=<?= (int) $exam['id'] ?>">
+                                    View questions
+                                </a>
+
+                                <?php if ($exam['status'] === 'draft'): ?>
+                                <a href="add_question.php?exam_id=<?= (int) $exam['id'] ?>">
+                                    Add question
+                                </a>
+                                <?php endif; ?>
+                            </div>
                         </td>
                     </tr>
                     <?php endforeach; ?>
